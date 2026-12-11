@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARWA STORE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium boutique, calm, trustworthy
+   IDEA: a luxury shop window with a shipping label from Riyadh to Cairo
+   PICTURE: product cards drawn as gold-lit objects on brown velvet
+   COLOUR and TYPE: dark brown, beige, champagne gold, white; Playfair for brand, Tajawal for text (AR+EN)
+   LAYOUT: header, hero, how it works, shop grid, request form, cart drawer with checkout */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#1a110c);--card:light-dark(#fff,#24170f);--ink:light-dark(#2a1a12,#f3e9da);--mute:light-dark(#6f5c4e,#bfae99);--brown:#3b2418;--beige:light-dark(#efe4d2,#2e1f15);--gold:#c9a96e;--line:light-dark(#e6d9c4,#3d2a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Playfair Display",Tajawal,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:Tajawal,serif;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--gold);color:#2a1a12;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--gold);color:inherit}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding:10px max(5vw,16px)}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:24px;margin:0;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+.srch{flex:1 1 260px;position:relative}.srch input{background:#fff;color:#2a1a12;border:0;border-radius:999px;padding-inline:18px}
+.sug{position:absolute;inset-inline:0;top:48px;background:#fff;color:#2a1a12;border-radius:12px;box-shadow:0 10px 30px #0004;overflow:hidden;display:none}
+.sug button{display:block;width:100%;text-align:start;padding:10px 16px;border:0;background:none;cursor:pointer;min-height:44px}.sug button:hover{background:#efe4d2}
+.hb{display:flex;gap:8px;margin-inline-start:auto}
+.hb .btn{background:transparent;border:1px solid #c9a96e88;color:#f3e9da;padding:0 14px}
+.cnt{background:var(--gold);color:#2a1a12;border-radius:999px;padding:0 7px;font-size:13px}
+</style>
+<header><div class="hd">
+  <p class="brand">ARWA STORE</p>
+  <div class="srch"><input id="q" type="search" autocomplete="off" data-ph="search"><div class="sug" id="sug"></div></div>
+  <div class="hb">
+    <button class="btn" id="lang">العربية</button>
+    <button class="btn" id="cartBtn"><span data-t="cart">Cart</span> <span class="cnt" id="cnt">0</span></button>
+  </div>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(135deg,#3b2418,#5a3826 60%,#3b2418);color:#f3e9da}
+.hg{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);color:#fff}.hero p{font-size:17px;max-width:52ch;color:#e7d7c0}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.hero .ghost{color:#f3e9da}
+.route{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#d9c3a0}
+.route span{border:1px solid #c9a96e66;border-radius:999px;padding:4px 12px}
+.hpic svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hg{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="hg">
+  <div>
+    <h1 data-t="heroT">From Saudi Arabia to your door in Egypt</h1>
+    <p data-t="heroP">Original home appliances, electronics and perfumes bought for you from Noon, Amazon.sa, Ibraq and Assaf. Clear prices in Egyptian pounds, half now and half on delivery.</p>
+    <div class="acts"><a class="btn" href="#shop" data-t="shopNow">Shop now</a><a class="btn ghost" href="#request" data-t="reqBtn">Request any product from Saudi Arabia</a></div>
+    <div class="route"><span>Noon</span><span>Amazon.sa</span><span>Ibraq</span><span>Assaf</span></div>
+  </div>
+  <div class="hpic"><svg viewBox="0 0 420 300" role="img" aria-label="Perfume bottle and phone">
+    <defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f1dcae"/><stop offset="1" stop-color="#a9843f"/></linearGradient>
+    <radialGradient id="gl" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#c9a96e" stop-opacity=".45"/><stop offset="1" stop-color="#c9a96e" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="210" cy="140" r="150" fill="url(#gl)"/>
+    <ellipse cx="210" cy="270" rx="170" ry="14" fill="#0004"/>
+    <rect x="70" y="60" width="110" height="205" rx="18" fill="#1d120c" stroke="url(#gg)" stroke-width="3"/>
+    <rect x="80" y="74" width="90" height="170" rx="8" fill="#2c1c13"/><rect x="80" y="74" width="40" height="170" rx="8" fill="#ffffff10"/>
+    <rect x="255" y="40" width="34" height="36" rx="5" fill="url(#gg)"/>
+    <path d="M222 92h100a14 14 0 0 1 14 14v146a14 14 0 0 1-14 14H222a14 14 0 0 1-14-14V106a14 14 0 0 1 14-14z" fill="#e9d3a8" fill-opacity=".35" stroke="url(#gg)" stroke-width="3"/>
+    <rect x="248" y="76" width="48" height="18" rx="4" fill="#c9a96e"/>
+    <text x="272" y="190" text-anchor="middle" fill="#3b2418" font-family="Playfair Display" font-size="20">ARWA</text>
+  </svg></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a1a12;margin-bottom:8px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--beige)"><div class="wrap">
+  <h2 style="font-size:32px" data-t="howT">How ordering works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3 data-t="s1">Choose or request</h3><p class="note" data-t="s1p">Pick from the store, or send us any product link from Saudi Arabia.</p></div>
+    <div class="step"><b>2</b><h3 data-t="s2">We confirm the price</h3><p class="note" data-t="s2p">You get one final price in EGP including shipping and fees.</p></div>
+    <div class="step"><b>3</b><h3 data-t="s3">Pay 50% by InstaPay</h3><p class="note" data-t="s3p">Send the deposit and share the receipt. We verify it, then buy.</p></div>
+    <div class="step"><b>4</b><h3 data-t="s4">Receive and pay the rest</h3><p class="note" data-t="s4p">Pay the remaining 50% when the product reaches you.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tab.on{background:#3b2418;color:#f3e9da;border-color:#3b2418}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #3b241822}
+.pic{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#6b4630,#2c1a11);display:grid;place-items:center;cursor:pointer;border:0;width:100%}
+.pic svg{width:46%;height:auto}
+.cb{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{font-size:13px;color:var(--mute)}.price{font-weight:700;font-size:18px;white-space:nowrap}
+.cb .btn{margin-top:auto;width:100%}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<section class="band" id="shop"><div class="wrap">
+  <h2 style="font-size:32px" data-t="shopT">Shop</h2>
+  <p class="note" id="dbMsg"></p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.req{max-width:640px;margin:auto;display:grid;gap:12px}
+.req label{display:grid;gap:4px;font-weight:500}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+</style>
+<section class="band" id="request" style="background:var(--beige)"><div class="wrap">
+  <form class="req" id="reqF" novalidate>
+    <h2 style="font-size:32px" data-t="reqT">Request any product from Saudi Arabia</h2>
+    <p class="note" data-t="reqP">Can't find it here? Send the details and we'll reply with a final price in EGP.</p>
+    <label><span data-t="fName">Product name *</span><input name="name" required></label>
+    <div class="row2">
+      <label><span data-t="fCat">Category</span><select name="cat"><option data-t="elec">Home appliances</option><option data-t="perf">Perfumes</option><option data-t="other">Other</option></select></label>
+      <label><span data-t="fQty">Quantity</span><input name="qty" type="number" min="1" value="1"></label>
+    </div>
+    <label><span data-t="fUrl">Product link *</span><input name="url" type="url" required placeholder="https://"></label>
+    <div class="row2">
+      <label><span data-t="fColor">Preferred color</span><input name="color"></label>
+      <label><span data-t="fSpec">Specifications</span><input name="spec"></label>
+    </div>
+    <label><span data-t="fNotes">Notes</span><textarea name="notes" rows="3"></textarea></label>
+    <p class="note" data-t="fImg">Have a photo? Attach it in the WhatsApp chat after sending.</p>
+    <p class="err" id="reqErr"></p>
+    <button class="btn" type="submit" data-t="sendWa">Send on WhatsApp</button>
+  </form>
+</div></section>
+
+<style>
+footer{background:#3b2418;color:#d9c3a0;text-align:center;padding:28px 16px;font-size:14px}
+.ov{position:fixed;inset:0;background:#0007;z-index:30;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--bg);z-index:31;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.on{transform:none!important}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#3b2418;color:#f3e9da}
+.db{padding:18px;overflow:auto;flex:1;display:grid;gap:12px;align-content:start}
+.li{display:grid;grid-template-columns:1fr auto;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.x{border:0;background:none;color:#b3261e;cursor:pointer;min-height:36px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between;gap:10px}.sum .big{font-weight:700;font-size:18px;color:#8a6a2f}
+.ip{background:#3b2418;color:#f3e9da;border-radius:14px;padding:14px;display:grid;gap:6px}
+.ip code{font-size:17px;color:var(--gold)}.ip .btn{min-height:36px;font-size:14px}
+.modal{position:fixed;inset:5vh max(4vw,12px);max-width:760px;margin:auto;background:var(--bg);z-index:31;border-radius:20px;overflow:auto;display:none}
+.modal.on{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.modal.on{grid-template-columns:1fr}}
+.mb{padding:20px;display:grid;gap:10px;align-content:start}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#3b2418;color:#f3e9da;padding:12px 20px;border-radius:999px;z-index:40;transition:transform .3s;border:1px solid var(--gold)}
+.toast.on{transform:translateX(-50%)}
+</style>
+<footer><p class="brand" style="font-size:20px">ARWA STORE</p><p><span data-t="askL">Questions? WhatsApp</span> <a id="askLink" style="color:#c9a96e;white-space:nowrap" dir="ltr" target="_blank" rel="noopener"></a></p><p><a href="#admin" style="color:#c9a96e" data-t="adminL">Admin</a></p><p data-t="foot">Saudi Arabia → Egypt · Payment by InstaPay · 50% deposit, 50% on delivery · Delivery fee confirmed after your order</p></footer>
+
+<div class="ov" id="ov"></div>
+<div class="modal" id="modal"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><strong data-t="cart">Cart</strong><button class="btn ghost" id="closeD" style="color:#f3e9da">✕</button></div>
+  <div class="db" id="cartBody"></div>
+</aside>
+<a class="btn" id="askFab" target="_blank" rel="noopener" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:25;box-shadow:0 8px 24px #0005" data-t="askFab">Ask us</a>
+<div class="toast" id="toast"></div>
+
+<style>
+#adminV{display:none}body.adm #adminV{display:block}body.adm>section,body.adm>footer,body.adm #askFab{display:none}
+.ag{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.ag{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.box label{display:grid;gap:4px;font-weight:500;font-size:15px}
+.chk{display:flex!important;align-items:center;gap:8px}.chk input{width:22px;min-height:22px}
+.ar{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.ar img,.ar .th{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#3b2418}
+.pic img{width:100%;height:100%;object-fit:cover}
+</style>
+<section class="band" id="adminV" style="display:none"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    <h2 style="font-size:32px;margin:0" data-t="admT">Admin: products</h2><a class="btn ghost" href="#shop" data-t="backShop">Back to store</a></div>
+  <form class="box" id="gate" novalidate style="max-width:420px">
+    <h3 id="gateT"></h3><p class="note" id="gateP"></p>
+    <input type="email" id="gem" autocomplete="username" placeholder="Email">
+    <input type="password" id="gpw" autocomplete="current-password" placeholder="Password">
+    <p class="err" id="gErr"></p><button class="btn" type="submit" id="gBtn"></button>
+  </form>
+  <div id="admBody" style="display:none">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><p class="note" data-t="admNote">Only the store owner can save here. Changes appear in the store for every customer right away.</p><button class="btn ghost" type="button" id="lock" data-t="lockL">Lock admin</button></div>
+  <div class="ag">
+    <form class="box" id="pf" novalidate>
+      <h3 id="pfT" data-t="addP">Add product</h3>
+      <label><span data-t="nEn">Name (English) *</span><input name="en" required></label>
+      <label><span data-t="nAr">Name (Arabic)</span><input name="ar" dir="rtl"></label>
+      <div class="row2">
+        <label><span data-t="fCat">Category</span><select name="c"><option value="elec" data-t="elec">Home appliances</option><option value="perf" data-t="perf">Perfumes</option></select></label>
+        <label><span data-t="subL">Type (e.g. Air fryer)</span><input name="sub"></label>
+      </div>
+      <div class="row2">
+        <label><span data-t="brand">Brand</span><input name="brand"></label>
+        <label><span data-t="from">Source</span><select name="src"><option>Noon</option><option>Amazon.sa</option><option>Ibraq</option><option>Assaf</option></select></label>
+      </div>
+      <div class="row2">
+        <label><span data-t="priceL">Price for customer (EGP) *</span><input name="price" type="number" min="0" required></label>
+        <label><span data-t="sarL">Price in Saudi (SAR)</span><input name="sar" type="number" min="0"></label>
+      </div>
+      <label><span data-t="colors">Options</span><input name="opts" placeholder="Black, 5L / 100ml"></label>
+      <label><span data-t="descL">Description</span><textarea name="desc" rows="2"></textarea></label>
+      <div class="row2">
+        <label><span data-t="tagL">Label</span><select name="tag"><option value="new" data-t="new">New</option><option value="best" data-t="best">Best seller</option><option value="offer" data-t="offer">Offer</option></select></label>
+        <label><span data-t="qtyAv">Quantity available *</span><input name="qty" type="number" min="0" step="1" required></label>
+      </div>
+      <label><span data-t="photo">Photo</span><input type="file" name="img" accept="image/*"></label>
+      <p class="err" id="pfErr"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" data-t="saveP">Save product</button><button class="btn ghost" type="button" id="pfReset" data-t="clear">Clear</button></div>
+    </form>
+    <div style="display:grid;gap:18px">
+      <div class="box"><h3 data-t="listT">Your products</h3><div id="alist"></div></div>
+      <form class="box" id="sf" novalidate><h3 data-t="setT">Store settings</h3>
+        <div class="row2"><label>WhatsApp<input name="whatsapp"></label><label><span data-t="ipNum">InstaPay number</span><input name="instapay" inputmode="tel"></label></div>
+        <div class="row2"><label><span data-t="ipName">InstaPay name</span><input name="instapayName"></label><label><span data-t="askNum">Inquiries WhatsApp</span><input name="ask" inputmode="tel"></label></div>
+        <button class="btn" type="submit" data-t="saveS">Save settings</button></form>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL="https://ugfblsoyhyswgkhsawig.supabase.co",SB_KEY="sb_publishable_-XUIOqxZZXvkaCq1UqOdSw_T2xwRlPw";
+let CFG={whatsapp:"201096657595",instapay:"01096657595",instapayName:"ARWA STORE",delivery:150,ask:"01005391804"};
+let P=[],db=null,sb=null,editId=null,loaded=false;
+const T={
+ en:{search:"Search air fryers, perfumes…",all:"All",elec:"Home appliances",perf:"Perfumes",best:"Best seller",new:"New",offer:"Offer",add:"Add to cart",buy:"Buy now",out:"Out of stock",added:"Added to cart",empty:"Your cart is empty.",none:"No products yet.",sub:"Products",total:"Total",dep:"Deposit now (50%)",rest:"On delivery (50%)",ipT:"Pay the deposit by InstaPay",copy:"Copy",copied:"Copied",cName:"Full name *",cPhone:"Phone *",cCity:"City *",cAddr:"Address *",order:"Send order on WhatsApp",need:"Please fill the required fields.",waNote:"WhatsApp opens with your order. Send it, then share your receipt. We confirm the final price and verify payment by hand.",reqOk:"Opening WhatsApp…",qtyL:"Qty",remove:"Remove",edit:"Edit",del2:"Delete",saved:"Saved",deleted:"Deleted",noPerm:"Not saved. Check you are logged in as admin.",loading:"Loading products…",noDb:"Could not reach the store. Check your connection and refresh.",slow:"Products are taking long to load. Check your connection.",editP:"Edit product",sure:"Tap again to delete",qtyAv:"Quantity available *",avL:"# available",onlyL:"Only # left",askMsg:"Hello ARWA STORE, I have a question:",del:"Delivery",delLater:"Set after your order",delNote:"We tell you the delivery fee on WhatsApp after you order. It is paid on delivery.",payT:"Pay the deposit",payS1:"Open the InstaPay app on your phone.",payS2:"Send the deposit to this InstaPay number:",payS3:"Take a screenshot of the transfer receipt.",payS4:"Tap the button below and attach the screenshot in WhatsApp.",payBtn:"Send order and receipt on WhatsApp",payNote:"Your order is confirmed only after we check the transfer by hand. You pay the remaining 50% on delivery.",backCart:"Back to cart",toPay:"Continue to payment",amount:"Amount to send now",gEnter:"Admin login",gEnterP:"Log in with your admin email and password.",gNew:"Create admin password",gNewP:"Choose a password for the admin page. Only the store owner's account can save it.",gIn:"Log in",gSave:"Save password",gWrong:"Wrong email or password, or this account is not an admin.",gShort:"Use at least 6 characters, and type the same password twice.",pw2:"Repeat password",lockL:"Lock admin",ipNum:"InstaPay number",heroP:"Original home appliances, electronics and perfumes bought for you from Noon, Amazon.sa, Ibraq and Assaf. Clear prices in Egyptian pounds, half now and half on delivery."},
+ ar:{search:"ابحث عن قلاية هوائية، عطور…",all:"الكل",elec:"أجهزة منزلية",perf:"عطور",best:"الأكثر مبيعاً",new:"جديد",offer:"عرض",add:"أضف للسلة",buy:"اشترِ الآن",out:"غير متوفر",added:"تمت الإضافة للسلة",empty:"سلتك فارغة.",none:"لا توجد منتجات بعد.",sub:"المنتجات",total:"الإجمالي",dep:"العربون الآن (50%)",rest:"عند الاستلام (50%)",ipT:"ادفع العربون عبر إنستاباي",copy:"نسخ",copied:"تم النسخ",cName:"الاسم بالكامل *",cPhone:"رقم الهاتف *",cCity:"المدينة *",cAddr:"العنوان *",order:"أرسل الطلب على واتساب",need:"من فضلك املأ الحقول المطلوبة.",waNote:"سيفتح واتساب برسالة طلبك. أرسلها ثم أرسل إيصال التحويل. نؤكد السعر النهائي ونراجع الدفع يدوياً.",reqOk:"جارٍ فتح واتساب…",qtyL:"الكمية",remove:"حذف",edit:"تعديل",del2:"حذف",saved:"تم الحفظ",deleted:"تم الحذف",noPerm:"لم يتم الحفظ: صاحب المتجر فقط يقدر يعدّل المنتجات.",loading:"جارٍ تحميل المنتجات…",noDb:"مش قادرين نوصل للمتجر. تأكد من الاتصال وحدّث الصفحة.",slow:"المنتجات بتاخد وقت في التحميل. تأكد من الاتصال.",editP:"تعديل منتج",sure:"اضغط مرة تانية للحذف",
+  heroT:"من السعودية لباب بيتك في مصر",heroP:"أجهزة منزلية وإلكترونيات وعطور أصلية نشتريها لك من نون وأمازون السعودية وإبراق وعساف. أسعار واضحة بالجنيه المصري، نصف المبلغ الآن والنصف عند الاستلام.",shopNow:"تسوّق الآن",reqBtn:"اطلب أي منتج من السعودية",howT:"إزاي تطلب",s1:"اختار أو اطلب",s1p:"اختار من المتجر أو ابعتلنا لينك أي منتج من السعودية.",s2:"نأكد السعر",s2p:"سعر نهائي واحد بالجنيه شامل الشحن والرسوم.",s3:"ادفع 50% بإنستاباي",s3p:"حوّل العربون وابعت الإيصال. نراجعه وبعدين نشتري.",s4:"استلم وادفع الباقي",s4p:"ادفع الـ50% الباقية لما المنتج يوصلك.",shopT:"المتجر",reqT:"اطلب أي منتج من السعودية",reqP:"مش لاقي اللي عايزه؟ ابعت التفاصيل ونرد عليك بالسعر النهائي بالجنيه.",fName:"اسم المنتج *",fCat:"الفئة",fQty:"الكمية",fUrl:"لينك المنتج *",fColor:"اللون المفضل",fSpec:"المواصفات",fNotes:"ملاحظات",fImg:"عندك صورة؟ ابعتها في شات واتساب بعد الإرسال.",sendWa:"أرسل على واتساب",foot:"السعودية ← مصر · الدفع عبر إنستاباي · 50% عربون و50% عند الاستلام · مصاريف التوصيل تتحدد بعد الطلب",cart:"السلة",other:"أخرى",adminL:"لوحة الأدمن",
+  admT:"الأدمن: المنتجات",backShop:"رجوع للمتجر",admNote:"صاحب المتجر فقط يقدر يحفظ هنا. التغييرات بتظهر لكل العملاء فوراً.",addP:"إضافة منتج",nEn:"الاسم (إنجليزي) *",nAr:"الاسم (عربي)",subL:"النوع (مثلاً قلاية هوائية)",brand:"الماركة",from:"المصدر",priceL:"السعر للعميل (جنيه) *",sarL:"السعر في السعودية (ريال)",colors:"الخيارات",descL:"الوصف",tagL:"الشارة",inStock:"متوفر",photo:"الصورة",saveP:"حفظ المنتج",clear:"مسح",listT:"منتجاتك",setT:"إعدادات المتجر",ipName:"اسم حساب إنستاباي",del:"التوصيل",saveS:"حفظ الإعدادات",payT:"ادفع العربون",qtyAv:"الكمية المتاحة *",avL:"متاح #",onlyL:"باقي # بس",askL:"للاستفسارات واتساب",askFab:"استفسارات",askNum:"رقم الاستفسارات (واتساب)",askMsg:"أهلاً ARWA STORE، عندي استفسار:",delLater:"تتحدد بعد الطلب",delNote:"هنبلغك بمصاريف التوصيل على واتساب بعد الطلب، وبتدفعها عند الاستلام.",payS1:"افتح تطبيق إنستاباي على موبايلك.",payS2:"حوّل العربون على رقم إنستاباي ده:",payS3:"خد سكرين شوت لإيصال التحويل.",payS4:"اضغط الزرار تحت وابعت السكرين شوت في واتساب.",payBtn:"ابعت الطلب والإيصال على واتساب",payNote:"طلبك بيتأكد بس بعد ما نراجع التحويل يدوياً. الـ50% الباقية بتدفعها عند الاستلام.",backCart:"رجوع للسلة",toPay:"كمّل للدفع",amount:"المبلغ المطلوب الآن",gEnter:"دخول الأدمن",gEnterP:"ادخل بإيميل وباسورد الأدمن.",gNew:"إنشاء باسورد للأدمن",gNewP:"اختار باسورد لصفحة الأدمن. حساب صاحب المتجر بس اللي يقدر يحفظه.",gIn:"دخول",gSave:"حفظ الباسورد",gWrong:"الإيميل أو الباسورد غلط، أو الحساب ده مش أدمن.",gShort:"استخدم 6 حروف على الأقل واكتب نفس الباسورد مرتين.",pw2:"كرر الباسورد",lockL:"قفل الأدمن",ipNum:"رقم إنستاباي"}
+};
+const enDefaults={};document.querySelectorAll("[data-t]").forEach(e=>enDefaults[e.dataset.t]=e.textContent);
+let L="en",cat="all",cart=[];
+try{cart=JSON.parse(localStorage.getItem("arwaCart")||"[]")}catch(e){}
+const $=id=>document.getElementById(id);
+const t=k=>T[L][k]??T.en[k]??enDefaults[k]??k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>new Intl.NumberFormat(L==="ar"?"ar-EG":"en-EG").format(Math.round(+n||0))+(L==="ar"?" ج.م":" EGP");
+const nm=p=>(L==="ar"&&p.ar)?p.ar:p.en;
+const ICON={elec:'<rect x="22" y="14" width="56" height="72" rx="14" fill="#1d120c" stroke="#c9a96e" stroke-width="3"/><circle cx="50" cy="56" r="16" fill="none" stroke="#c9a96e" stroke-width="3"/><rect x="38" y="22" width="24" height="8" rx="3" fill="#c9a96e"/>',
+ perf:'<rect x="40" y="8" width="20" height="16" rx="3" fill="#c9a96e"/><rect x="22" y="24" width="56" height="68" rx="12" fill="#e9d3a8" fill-opacity=".4" stroke="#c9a96e" stroke-width="3"/>'};
+const pic=p=>/^(data:image\/|https:\/\/)/.test(p.img||"")?`<img src="${esc(p.img)}" alt="">`:`<svg viewBox="0 0 100 100" style="width:46%" aria-hidden="true">${ICON[p.c]||ICON.elec}</svg>`;
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2500)}
+function save(){try{localStorage.setItem("arwaCart",JSON.stringify(cart))}catch(e){}$("cnt").textContent=cart.reduce((a,b)=>a+b.q,0)}
+const live=()=>cart.filter(i=>P.some(p=>p.id===i.id));
+
+function applyLang(){
+  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("q").placeholder=t("search");gate();askLinks();$("lang").textContent=L==="ar"?"English":"العربية";
+  renderTabs();renderAll();
+}
+function renderAll(){renderGrid();renderCart();renderAdmin()}
+function renderTabs(){$("tabs").innerHTML=["all","elec","perf"].map(k=>`<button class="tab ${cat===k?"on":""}" data-c="${k}">${t(k)}</button>`).join("")}
+function list(){const q=$("q").value.trim().toLowerCase();return P.filter(p=>(cat==="all"||p.c===cat)&&(!q||[p.en,p.ar,p.brand,p.sub].join(" ").toLowerCase().includes(q)))}
+function renderGrid(){
+  const r=list();
+  $("grid").innerHTML=r.length?r.map(p=>`<article class="card">
+    <button class="pic" data-v="${esc(p.id)}" aria-label="${esc(nm(p))}">${pic(p)}</button>
+    <div class="cb"><span class="tag">${esc(p.brand)}${p.brand?" · ":""}${t(p.tag)}</span><h3 style="font-size:17px;font-family:Tajawal">${esc(nm(p))}</h3>
+    <span class="price">${fmt(p.price)}</span><span class="note">${p.sar?esc(p.sar)+" SAR · ":""}${esc(p.src)}</span>${p.stock&&p.max<99?`<span class="note" style="color:#8a6a2f;font-weight:700">${p.max<=3?t("onlyL").replace("#",p.max):t("avL").replace("#",p.max)}</span>`:""}
+    <button class="btn" data-a="${esc(p.id)}" ${p.stock?"":"disabled style='opacity:.5'"}>${p.stock?t("add"):t("out")}</button></div></article>`).join(""):`<p class="empty">${db===null&&!P.length?"":t("none")}</p>`;
+}
+function openP(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  $("modal").innerHTML=`<div class="pic" style="aspect-ratio:auto;min-height:260px">${pic(p)}</div><div class="mb">
+   <button class="x" id="mx" style="justify-self:end;color:inherit">✕</button>
+   <span class="tag">${t(p.c)}${p.sub?" · "+esc(p.sub):""}</span><h2 style="font-size:28px;font-family:Tajawal">${esc(nm(p))}</h2>
+   ${p.desc?`<p>${esc(p.desc)}</p>`:""}
+   <div class="sum">${p.brand?`<div><span>${t("brand")}</span><b>${esc(p.brand)}</b></div>`:""}<div><span>${t("from")}</span><b>${esc(p.src)}</b></div>${p.opts?`<div><span>${t("colors")}</span><b>${esc(p.opts)}</b></div>`:""}${p.sar?`<div><span>${t("sarL").replace(" *","")}</span><b>${esc(p.sar)} SAR</b></div>`:""}<div class="big"><span>${t("total")}</span><span>${fmt(p.price)}</span></div></div>
+   <label>${t("qtyL")} <input id="mq" type="number" min="1" max="${p.max}" value="1" style="width:100px"> ${p.stock&&p.max<99?`<span class="note">${t("avL").replace("#",p.max)}</span>`:""}</label>
+   ${p.stock?`<button class="btn" id="madd">${t("add")}</button><button class="btn ghost" id="mbuy">${t("buy")}</button>`:`<p class="err">${t("out")}</p>`}</div>`;
+  $("modal").classList.add("on");$("ov").classList.add("on");$("mx").onclick=closeAll;
+  if(p.stock){const q=()=>Math.max(1,+$("mq").value||1);$("madd").onclick=()=>{add(p.id,q());closeAll()};$("mbuy").onclick=()=>{add(p.id,q());closeAll();openCart()}}
+}
+function add(id,q=1){const p=P.find(x=>x.id===id);if(!p||!p.stock)return;const i=cart.find(x=>x.id===id);const have=i?i.q:0;const n=Math.min(p.max,have+q);if(n===have){toast(t("onlyL").replace("#",p.max));return}i?i.q=n:cart.push({id,q:n});renderCart();toast(n<have+q?t("onlyL").replace("#",p.max):t("added"))}
+function totals(){const sub=live().reduce((a,i)=>a+(+P.find(x=>x.id===i.id).price||0)*i.q,0);const d=0;const tot=sub+d;const dep=Math.ceil(tot/2);return{sub,d,tot,dep,rest:tot-dep}}
+function renderCart(){
+  save();const items=live();
+  if(!items.length){$("cartBody").innerHTML=`<p class="empty">${t("empty")}</p><a class="btn" href="#shop" id="goShop">${t("shopNow")}</a>`;$("goShop").onclick=closeAll;return}
+  const s=totals();
+  $("cartBody").innerHTML=items.map(i=>{const p=P.find(x=>x.id===i.id);return`<div class="li"><div><b>${esc(nm(p))}</b><div class="note">${fmt(p.price)}</div></div>
+   <div style="text-align:end"><div class="qty"><button data-m="${esc(p.id)}">−</button><span>${i.q}</span><button data-p="${esc(p.id)}">+</button></div><button class="x" data-r="${esc(p.id)}">${t("remove")}</button></div></div>`}).join("")+
+  `<div class="sum"><div><span>${t("sub")}</span><span>${fmt(s.sub)}</span></div><div><span>${t("del")}</span><span>${t("delLater")}</span></div><div class="big"><span>${t("total")}</span><span>${fmt(s.tot)}</span></div><div><b>${t("dep")}</b><b>${fmt(s.dep)}</b></div><div><span>${t("rest")}</span><span>${fmt(s.rest)}</span></div></div>
+   <form id="co" novalidate style="display:grid;gap:10px">
+    <input name="n" placeholder="${t("cName")}" required><input name="ph" type="tel" placeholder="${t("cPhone")}" required>
+    <input name="c" placeholder="${t("cCity")}" required><textarea name="a" rows="2" placeholder="${t("cAddr")}" required></textarea>
+    <p class="err" id="coErr"></p><button class="btn" type="submit">${t("toPay")}</button><p class="note">${t("delNote")}</p></form>`;
+  $("co").onsubmit=e=>{e.preventDefault();const f=e.target;if(![...f.elements].filter(x=>x.required).every(x=>x.value.trim())){$("coErr").textContent=t("need");return}
+    const s=totals();const lines=live().map(i=>{const p=P.find(x=>x.id===i.id);return`- ${p.en} x${i.q} (${p.src}) = ${(+p.price||0)*i.q} EGP`}).join("\n");
+    payScreen(`New order – ARWA STORE\n${lines}\nDelivery: to be confirmed\nTotal: ${s.tot} EGP\nDeposit (50%): ${s.dep} EGP\nOn delivery: ${s.rest} EGP\n\nName: ${f.n.value}\nPhone: ${f.ph.value}\nCity: ${f.c.value}\nAddress: ${f.a.value}`)};
+}
+function payScreen(msg){const s=totals();
+  $("cartBody").innerHTML=`<h3 style="font-size:24px">${t("payT")}</h3>
+   <div class="ip" style="text-align:center"><span>${t("amount")}</span><b style="font-size:30px;color:#c9a96e">${fmt(s.dep)}</b><span class="note" style="color:#d9c3a0">${t("total")}: ${fmt(s.tot)} · ${t("rest")}: ${fmt(s.rest)}</span></div><p class="note">${t("delNote")}</p>
+   <ol style="display:grid;gap:10px;padding-inline-start:20px;margin:0">
+    <li>${t("payS1")}</li>
+    <li>${t("payS2")}<div class="ip" style="margin-top:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><code dir="ltr" style="font-size:20px">${esc(CFG.instapay)}</code><button class="btn" id="cp" style="min-height:36px">${t("copy")}</button></div><span class="note" style="color:#d9c3a0">${esc(CFG.instapayName)}</span></div></li>
+    <li>${t("payS3")}</li><li>${t("payS4")}</li></ol>
+   <button class="btn" id="payWa">${t("payBtn")}</button>
+   <p class="note">${t("payNote")}</p>
+   <button class="btn ghost" id="backC">${t("backCart")}</button>`;
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(CFG.instapay);toast(t("copied"))}catch(e){toast(CFG.instapay)}};
+  $("payWa").onclick=()=>wa(msg+`\n\nInstaPay deposit of ${s.dep} EGP sent to ${CFG.instapay}. Receipt screenshot attached.`);
+  $("backC").onclick=renderCart;$("cartBody").scrollTop=0}
+function wa(msg){const a=document.createElement("a");a.href=`https://wa.me/${(n=>n.startsWith("0")?"2"+n:n)(String(CFG.whatsapp).replace(/\D/g,""))}?text=${encodeURIComponent(msg)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast(t("reqOk"))}
+function openCart(){$("drawer").classList.add("on");$("ov").classList.add("on")}
+function closeAll(){$("drawer").classList.remove("on");$("modal").classList.remove("on");$("ov").classList.remove("on")}
+
+/* ---- admin ---- */
+let delArm=null;
+function renderAdmin(){
+  $("alist").innerHTML=P.length?P.map(p=>`<div class="ar">${/^(data:image\/|https:\/\/)/.test(p.img||"")?`<img src="${esc(p.img)}" alt="">`:`<span class="th"></span>`}
+   <div><b>${esc(nm(p))}</b><div class="note">${fmt(p.price)} · ${t(p.c)} · ${p.stock?(p.max<99?t("avL").replace("#",p.max):"✓"):t("out")}</div></div>
+   <div style="display:flex;gap:6px"><button class="btn ghost" data-e="${esc(p.id)}" style="min-height:36px;padding:0 12px">${t("edit")}</button><button class="x" data-d="${esc(p.id)}">${delArm===p.id?t("sure"):t("del2")}</button></div></div>`).join(""):`<p class="note">${t("none")}</p>`;
+}
+function fillForm(p){const f=$("pf");editId=p?p.id:null;$("pfT").textContent=p?t("editP"):t("addP");
+  ["en","ar","sub","brand","price","sar","opts","desc"].forEach(k=>f[k].value=p?.[k]??"");f.c.value=p?.c||"elec";f.src.value=p?.src||"Noon";f.tag.value=p?.tag||"new";f.qty.value=p?(p.qty??(p.stock===false?0:1)):1;f.img.value="";$("pfErr").textContent=""}
+function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error("image")),"image/jpeg",.8)};im.src=r.result};r.readAsDataURL(file)})}
+$("pf").onsubmit=async e=>{e.preventDefault();const f=e.target;
+  if(!f.en.value.trim()||f.price.value===""||f.qty.value===""){$("pfErr").textContent=t("need");return}
+  if(!sb||!unlocked){$("pfErr").textContent=t("noPerm");return}
+  const old=P.find(p=>p.id===editId);
+  const row={name_en:f.en.value.trim(),name_ar:f.ar.value.trim()||null,category:f.c.value,subtype:f.sub.value.trim()||null,brand:f.brand.value.trim()||null,source:f.src.value,price_egp:+f.price.value,price_sar:f.sar.value?+f.sar.value:null,options:f.opts.value.trim()||null,description:f.desc.value.trim()||null,label:f.tag.value,qty:Math.max(0,Math.floor(+f.qty.value)),image_url:old?.img||null};
+  const btn=f.querySelector("[type=submit]");btn.disabled=true;$("pfErr").textContent="";
+  try{
+    if(f.img.files[0]){const blob=await shrink(f.img.files[0]);const path=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)+".jpg";
+      const up=await sb.storage.from("product-images").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;
+      row.image_url=sb.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+    const res=editId?await sb.from("products").update(row).eq("id",editId):await sb.from("products").insert(row);
+    if(res.error)throw res.error;toast(t("saved"));fillForm(null);await loadProducts()}
+  catch(err){console.error(err);$("pfErr").textContent=t("noPerm")}finally{btn.disabled=false}};
+$("pfReset").onclick=()=>fillForm(null);
+$("sf").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!sb||!unlocked){toast(t("noPerm"));return}
+  const row={whatsapp:f.whatsapp.value.trim(),instapay:f.instapay.value.trim(),instapay_name:f.instapayName.value.trim(),inquiries:f.ask.value.trim()};
+  const {error}=await sb.from("settings").update(row).eq("id",1);if(error){toast(t("noPerm"));return}
+  CFG={...CFG,whatsapp:row.whatsapp,instapay:row.instapay,instapayName:row.instapay_name,ask:row.inquiries};fillSettings();renderCart();toast(t("saved"))};
+function askLinks(){const n=String(CFG.ask||"").replace(/\D/g,"");const w=n.startsWith("0")?"2"+n:n;const h=`https://wa.me/${w}?text=${encodeURIComponent(t("askMsg"))}`;$("askLink").href=h;$("askLink").textContent=CFG.ask||"";$("askFab").href=h;$("askFab").style.display=n?"":"none"}
+function fillSettings(){askLinks();const f=$("sf");if(f.contains(document.activeElement))return;["whatsapp","instapay","instapayName","ask"].forEach(k=>{if(f[k])f[k].value=CFG[k]??""})}
+let unlocked=false;
+async function checkAdmin(){if(!sb)return false;const {data:{session}}=await sb.auth.getSession();if(!session)return false;
+  const {data}=await sb.from("admins").select("user_id").eq("user_id",session.user.id).maybeSingle();return !!data}
+function gate(){$("gate").style.display=unlocked?"none":"grid";$("admBody").style.display=unlocked?"block":"none";
+  $("gateT").textContent=t("gEnter");$("gateP").textContent=t("gEnterP");$("gBtn").textContent=t("gIn")}
+$("gate").onsubmit=async e=>{e.preventDefault();$("gErr").textContent="";if(!sb){$("gErr").textContent=t("noDb");return}
+  const b=$("gBtn");b.disabled=true;
+  try{const {error}=await sb.auth.signInWithPassword({email:$("gem").value.trim(),password:$("gpw").value});
+    if(error||!(await checkAdmin())){if(!error)await sb.auth.signOut();$("gErr").textContent=t("gWrong")}
+    else{unlocked=true;$("gpw").value="";gate()}}
+  catch(err){$("gErr").textContent=t("noDb")}finally{b.disabled=false}};
+$("lock").onclick=async()=>{unlocked=false;try{await sb.auth.signOut()}catch(e){}gate()};
+function route(){const a=location.hash==="#admin";gate();document.body.classList.toggle("adm",a);$("adminV").style.display=a?"block":"none";if(a)scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.c){cat=d.c;renderTabs();renderGrid()}
+  else if(d.v)openP(d.v);
+  else if(d.a)add(d.a);
+  else if(d.p){add(d.p,1)}
+  else if(d.m){const i=cart.find(x=>x.id===d.m);if(i){i.q--;if(i.q<1)cart=cart.filter(x=>x!==i)}renderCart()}
+  else if(d.r){cart=cart.filter(x=>x.id!==d.r);renderCart()}
+  else if(d.s){$("q").value=d.s;$("sug").style.display="none";cat="all";renderTabs();renderGrid();$("shop").scrollIntoView({behavior:"smooth"})}
+  else if(d.e){fillForm(P.find(p=>p.id===d.e));$("pf").scrollIntoView({behavior:"smooth"})}
+  else if(d.d){if(delArm!==d.d){delArm=d.d;renderAdmin();return}delArm=null;const {error}=await sb.from("products").delete().eq("id",d.d);if(error)toast(t("noPerm"));else{toast(t("deleted"));await loadProducts()}}
+});
+$("cartBtn").onclick=openCart;$("closeD").onclick=closeAll;$("ov").onclick=closeAll;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("lang").onclick=()=>{L=L==="en"?"ar":"en";applyLang()};
+$("q").addEventListener("input",()=>{const q=$("q").value.trim().toLowerCase();renderGrid();
+  const m=q?P.filter(p=>[p.en,p.ar,p.brand,p.sub].join(" ").toLowerCase().includes(q)).slice(0,5):[];
+  $("sug").innerHTML=m.map(p=>`<button data-s="${esc(nm(p))}">${esc(nm(p))}</button>`).join("");$("sug").style.display=m.length?"block":"none"});
+$("q").addEventListener("blur",()=>setTimeout(()=>$("sug").style.display="none",200));
+$("reqF").onsubmit=e=>{e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.url.value.trim()){$("reqErr").textContent=t("need");return}$("reqErr").textContent="";
+  wa(`Product request – ARWA STORE\nProduct: ${f.name.value}\nCategory: ${f.cat.value}\nLink: ${f.url.value}\nQty: ${f.qty.value}\nColor: ${f.color.value}\nSpecs: ${f.spec.value}\nNotes: ${f.notes.value}`)};
+
+applyLang();route();fillSettings();
+$("dbMsg").textContent=t("loading");
+function norm(d){const q=d.qty!=null?+d.qty:0;return{id:String(d.id),en:d.name_en||"",ar:d.name_ar||"",c:d.category||"elec",sub:d.subtype||"",brand:d.brand||"",src:d.source||"",price:+d.price_egp||0,sar:d.price_sar,opts:d.options||"",desc:d.description||"",tag:d.label||"new",qty:q,max:q,stock:q>0,img:d.image_url||""}}
+async function loadProducts(){const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+  if(error){$("dbMsg").textContent=t("noDb");return}
+  P=data.map(norm);db=sb;loaded=true;$("dbMsg").textContent="";renderAll()}
+async function loadSettings(){const {data}=await sb.from("settings").select("*").eq("id",1).maybeSingle();
+  if(data){CFG={...CFG,whatsapp:data.whatsapp||CFG.whatsapp,instapay:data.instapay||CFG.instapay,instapayName:data.instapay_name||CFG.instapayName,ask:data.inquiries||CFG.ask};fillSettings();renderCart()}}
+(async()=>{
+  if(!window.supabase){$("dbMsg").textContent=t("noDb");return}
+  sb=window.supabase.createClient(SB_URL,SB_KEY);
+  try{await Promise.all([loadProducts(),loadSettings()])}catch(e){$("dbMsg").textContent=t("noDb")}
+  try{unlocked=await checkAdmin()}catch(e){unlocked=false}gate();
+})();
+}
+</script>
+</body>
+</html>

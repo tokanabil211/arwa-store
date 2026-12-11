@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -34,16 +34,17 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px so
 header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding:10px max(5vw,16px)}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-size:24px;margin:0;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
-.srch{flex:1 1 260px;position:relative}.srch input{background:#fff;color:#2a1a12;border:0;border-radius:999px;padding-inline:18px}
+.srch{flex:1 1 100%;order:3;position:relative}.srch input{background:#fff;color:#2a1a12;border:0;border-radius:999px;padding-inline:46px 18px}.srch svg{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none}
 .sug{position:absolute;inset-inline:0;top:48px;background:#fff;color:#2a1a12;border-radius:12px;box-shadow:0 10px 30px #0004;overflow:hidden;display:none}
 .sug button{display:block;width:100%;text-align:start;padding:10px 16px;border:0;background:none;cursor:pointer;min-height:44px}.sug button:hover{background:#efe4d2}
 .hb{display:flex;gap:8px;margin-inline-start:auto}
 .hb .btn{background:transparent;border:1px solid #c9a96e88;color:#f3e9da;padding:0 14px}
+@media(max-width:480px){.hd{gap:8px}.brand{font-size:19px}.hb{gap:6px}.hb .btn{padding:0 10px;font-size:15px}}
 .cnt{background:var(--gold);color:#2a1a12;border-radius:999px;padding:0 7px;font-size:13px}
 </style>
 <header><div class="hd">
   <p class="brand">ARWA STORE</p>
-  <div class="srch"><input id="q" type="search" autocomplete="off" data-ph="search"><div class="sug" id="sug"></div></div>
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="#3b2418" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" aria-label="Search" type="search" autocomplete="off" data-ph="search"><div class="sug" id="sug"></div></div>
   <div class="hb">
     <button class="btn" id="lang">العربية</button>
     <button class="btn" id="cartBtn"><span data-t="cart">Cart</span> <span class="cnt" id="cnt">0</span></button>
@@ -63,9 +64,9 @@ header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding
 <section class="band hero"><div class="hg">
   <div>
     <h1 data-t="heroT">From Saudi Arabia to your door in Egypt</h1>
-    <p data-t="heroP">Original home appliances, electronics and perfumes bought for you from Noon, Amazon.sa, Ibraq and Assaf. Clear prices in Egyptian pounds, half now and half on delivery.</p>
+    <p data-t="heroP">Original home appliances and perfumes from Saudi Arabia, delivered to your door in Egypt in 20–22 days.</p>
     <div class="acts"><a class="btn" href="#shop" data-t="shopNow">Shop now</a><a class="btn ghost" href="#request" data-t="reqBtn">Request any product from Saudi Arabia</a></div>
-    <div class="route"><span>Noon</span><span>Amazon.sa</span><span>Ibraq</span><span>Assaf</span></div>
+    <div class="route"><span data-t="days" style="background:#c9a96e;color:#2a1a12;border-color:#c9a96e;font-weight:700">Delivery in 20–22 days</span></div>
   </div>
   <div class="hpic"><svg viewBox="0 0 420 300" role="img" aria-label="Perfume bottle and phone">
     <defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f1dcae"/><stop offset="1" stop-color="#a9843f"/></linearGradient>
@@ -93,7 +94,7 @@ header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding
     <div class="step"><b>1</b><h3 data-t="s1">Choose or request</h3><p class="note" data-t="s1p">Pick from the store, or send us any product link from Saudi Arabia.</p></div>
     <div class="step"><b>2</b><h3 data-t="s2">We confirm the price</h3><p class="note" data-t="s2p">You get one final price in EGP including shipping and fees.</p></div>
     <div class="step"><b>3</b><h3 data-t="s3">Pay 50% by InstaPay</h3><p class="note" data-t="s3p">Send the deposit and share the receipt. We verify it, then buy.</p></div>
-    <div class="step"><b>4</b><h3 data-t="s4">Receive and pay the rest</h3><p class="note" data-t="s4p">Pay the remaining 50% when the product reaches you.</p></div>
+    <div class="step"><b>4</b><h3 data-t="s4">Receive and pay the rest</h3><p class="note" data-t="s4p">Your order arrives in 20–22 days. Pay the remaining 50% when it reaches you.</p></div>
   </div>
 </div></section>
 
@@ -118,6 +119,12 @@ header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding
   <div class="grid" id="grid"></div>
 </div></section>
 
+<section class="band" id="cta" style="background:#3b2418;color:#f3e9da;text-align:center"><div class="wrap" style="display:grid;gap:12px;justify-items:center">
+  <h2 style="font-size:clamp(26px,4vw,38px);color:#fff" data-t="ctaT">Can't find what you want? We'll bring anything from Saudi Arabia</h2>
+  <p style="color:#d9c3a0;margin:0" data-t="ctaP">Send us the product link and we reply with the final price.</p>
+  <a class="btn" href="#request" style="min-height:52px;font-size:17px;padding:0 28px" data-t="ctaB">Order anything you want</a>
+</div></section>
+
 <style>
 .req{max-width:640px;margin:auto;display:grid;gap:12px}
 .req label{display:grid;gap:4px;font-weight:500}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -126,6 +133,7 @@ header{position:sticky;top:0;z-index:20;background:#3b2418;color:#f3e9da;padding
 </style>
 <section class="band" id="request" style="background:var(--beige)"><div class="wrap">
   <form class="req" id="reqF" novalidate>
+    <a class="btn ghost" href="#shop" style="justify-self:start" data-t="backShop">Back to store</a>
     <h2 style="font-size:32px" data-t="reqT">Request any product from Saudi Arabia</h2>
     <p class="note" data-t="reqP">Can't find it here? Send the details and we'll reply with a final price in EGP.</p>
     <label><span data-t="fName">Product name *</span><input name="name" required></label>
@@ -178,7 +186,7 @@ footer{background:#3b2418;color:#d9c3a0;text-align:center;padding:28px 16px;font
 <div class="toast" id="toast"></div>
 
 <style>
-#adminV{display:none}body.adm #adminV{display:block}body.adm>section,body.adm>footer,body.adm #askFab{display:none}
+#adminV{display:none}body.adm #adminV{display:block}#request{display:none}body.reqv #request{display:block}body.reqv>section:not(#request){display:none}body.adm>section,body.adm>footer,body.adm #askFab{display:none}
 .ag{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.ag{grid-template-columns:1fr}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
@@ -208,10 +216,7 @@ footer{background:#3b2418;color:#d9c3a0;text-align:center;padding:28px 16px;font
         <label><span data-t="fCat">Category</span><select name="c"><option value="elec" data-t="elec">Home appliances</option><option value="perf" data-t="perf">Perfumes</option></select></label>
         <label><span data-t="subL">Type (e.g. Air fryer)</span><input name="sub"></label>
       </div>
-      <div class="row2">
-        <label><span data-t="brand">Brand</span><input name="brand"></label>
-        <label><span data-t="from">Source</span><select name="src"><option>Noon</option><option>Amazon.sa</option><option>Ibraq</option><option>Assaf</option></select></label>
-      </div>
+      <label><span data-t="brand">Brand</span><input name="brand"></label>
       <div class="row2">
         <label><span data-t="priceL">Price for customer (EGP) *</span><input name="price" type="number" min="0" required></label>
         <label><span data-t="sarL">Price in Saudi (SAR)</span><input name="sar" type="number" min="0"></label>
@@ -243,15 +248,15 @@ footer{background:#3b2418;color:#d9c3a0;text-align:center;padding:28px 16px;font
 {
 const SB_URL="https://ugfblsoyhyswgkhsawig.supabase.co",SB_KEY="sb_publishable_-XUIOqxZZXvkaCq1UqOdSw_T2xwRlPw";
 let CFG={whatsapp:"201096657595",instapay:"01096657595",instapayName:"ARWA STORE",delivery:150,ask:"01005391804"};
-let P=[],db=null,sb=null,editId=null,loaded=false;
+let P=[],db=null,sb=null,editId=null,loaded=false,lastDone=null;
 const T={
- en:{search:"Search air fryers, perfumes…",all:"All",elec:"Home appliances",perf:"Perfumes",best:"Best seller",new:"New",offer:"Offer",add:"Add to cart",buy:"Buy now",out:"Out of stock",added:"Added to cart",empty:"Your cart is empty.",none:"No products yet.",sub:"Products",total:"Total",dep:"Deposit now (50%)",rest:"On delivery (50%)",ipT:"Pay the deposit by InstaPay",copy:"Copy",copied:"Copied",cName:"Full name *",cPhone:"Phone *",cCity:"City *",cAddr:"Address *",order:"Send order on WhatsApp",need:"Please fill the required fields.",waNote:"WhatsApp opens with your order. Send it, then share your receipt. We confirm the final price and verify payment by hand.",reqOk:"Opening WhatsApp…",qtyL:"Qty",remove:"Remove",edit:"Edit",del2:"Delete",saved:"Saved",deleted:"Deleted",noPerm:"Not saved. Check you are logged in as admin.",loading:"Loading products…",noDb:"Could not reach the store. Check your connection and refresh.",slow:"Products are taking long to load. Check your connection.",editP:"Edit product",sure:"Tap again to delete",upS:"Upload the receipt screenshot here:",oos:"Sorry, not enough left in stock for:",confirmO:"Continue",needRc:"Please upload your InstaPay receipt to place the order.",bigRc:"The file is too big (max 5 MB).",sending:"Sending…",orderFail:"The order was not sent. Please try again.",doneT:"Order received",orderNo:"Your order number",doneP:"We will check your InstaPay transfer and contact you on WhatsApp to confirm. Keep your order number.",doneWa:"Send order on WhatsApp",lastT:"One last step",lastP:"Your order is not complete until you send it to us on WhatsApp.",last1:"Tap the button below. WhatsApp opens with your order ready.",last2:"Attach your InstaPay receipt screenshot in the chat.",last3:"Press send.",lastNote:"We start your order only after we receive your WhatsApp message and check the transfer.",ordT:"Orders",noOrd:"No orders yet.",viewRc:"View receipt",st_review:"Receipt under review",st_verified:"Deposit verified",st_rejected:"Receipt rejected",st_purchasing:"Buying from Saudi Arabia",st_shipped:"Shipped to Egypt",st_arrived:"Arrived in Egypt",st_delivered:"Delivered",st_completed:"Fully paid",refresh:"Refresh",qtyAv:"Quantity available *",avL:"# available",onlyL:"Only # left",askMsg:"Hello ARWA STORE, I have a question:",del:"Delivery",delLater:"Set after your order",delNote:"We tell you the delivery fee on WhatsApp after you order. It is paid on delivery.",payT:"Pay the deposit",payS1:"Open the InstaPay app on your phone.",payS2:"Send the deposit to this InstaPay number:",payS3:"Take a screenshot of the transfer receipt.",payS4:"Tap the button below and attach the screenshot in WhatsApp.",payBtn:"Send order and receipt on WhatsApp",payNote:"Your order is confirmed only after we check the transfer by hand. You pay the remaining 50% on delivery.",backCart:"Back to cart",toPay:"Continue to payment",amount:"Amount to send now",gEnter:"Admin login",gEnterP:"Log in with your admin email and password.",gNew:"Create admin password",gNewP:"Choose a password for the admin page. Only the store owner's account can save it.",gIn:"Log in",gSave:"Save password",gWrong:"Wrong email or password, or this account is not an admin.",gShort:"Use at least 6 characters, and type the same password twice.",pw2:"Repeat password",lockL:"Lock admin",ipNum:"InstaPay number",heroP:"Original home appliances, electronics and perfumes bought for you from Noon, Amazon.sa, Ibraq and Assaf. Clear prices in Egyptian pounds, half now and half on delivery."},
+ en:{search:"Search air fryers, perfumes…",all:"All",elec:"Home appliances",perf:"Perfumes",best:"Best seller",new:"New",offer:"Offer",add:"Add to cart",buy:"Buy now",out:"Out of stock",added:"Added to cart",empty:"Your cart is empty.",none:"No products yet.",sub:"Products",total:"Total",dep:"Deposit now (50%)",rest:"On delivery (50%)",ipT:"Pay the deposit by InstaPay",copy:"Copy",copied:"Copied",cName:"Full name *",cPhone:"Phone *",cCity:"City *",cAddr:"Address *",order:"Send order on WhatsApp",need:"Please fill the required fields.",waNote:"WhatsApp opens with your order. Send it, then share your receipt. We confirm the final price and verify payment by hand.",reqOk:"Opening WhatsApp…",qtyL:"Qty",remove:"Remove",edit:"Edit",del2:"Delete",saved:"Saved",deleted:"Deleted",noPerm:"Not saved. Check you are logged in as admin.",loading:"Loading products…",noDb:"Could not reach the store. Check your connection and refresh.",slow:"Products are taking long to load. Check your connection.",editP:"Edit product",sure:"Tap again to delete",days:"Delivery in 20–22 days",daysL:"Delivery time",daysV:"20–22 days",ctaT:"Can't find what you want? We'll bring anything from Saudi Arabia",ctaP:"Send us the product link and we reply with the final price.",ctaB:"Order anything you want",upS:"Upload the receipt screenshot here:",oos:"Sorry, not enough left in stock for:",confirmO:"Continue",needRc:"Please upload your InstaPay receipt to place the order.",bigRc:"The file is too big (max 5 MB).",sending:"Sending…",orderFail:"The order was not sent. Please try again.",doneT:"Order received",orderNo:"Your order number",doneP:"We will check your InstaPay transfer and contact you on WhatsApp to confirm. Keep your order number.",doneWa:"Send order on WhatsApp",lastT:"One last step",lastP:"Your order is not complete until you send it to us on WhatsApp.",last1:"Tap the button below. WhatsApp opens with your order ready.",last2:"Attach your InstaPay receipt screenshot in the chat.",last3:"Press send.",lastNote:"We start your order only after we receive your WhatsApp message and check the transfer.",ordT:"Orders",noOrd:"No orders yet.",viewRc:"View receipt",st_review:"Receipt under review",st_verified:"Deposit verified",st_rejected:"Receipt rejected",st_purchasing:"Buying from Saudi Arabia",st_shipped:"Shipped to Egypt",st_arrived:"Arrived in Egypt",st_delivered:"Delivered",st_completed:"Fully paid",refresh:"Refresh",qtyAv:"Quantity available *",avL:"# available",onlyL:"Only # left",askMsg:"Hello ARWA STORE, I have a question:",del:"Delivery",delLater:"Set after your order",delNote:"We tell you the delivery fee on WhatsApp after you order. It is paid on delivery.",payT:"Pay the deposit",payS1:"Open the InstaPay app on your phone.",payS2:"Send the deposit to this InstaPay number:",payS3:"Take a screenshot of the transfer receipt.",payS4:"Tap the button below and attach the screenshot in WhatsApp.",payBtn:"Send order and receipt on WhatsApp",payNote:"Your order is confirmed only after we check the transfer by hand. You pay the remaining 50% on delivery.",backCart:"Back to cart",toPay:"Continue to payment",amount:"Amount to send now",gEnter:"Admin login",gEnterP:"Log in with your admin email and password.",gNew:"Create admin password",gNewP:"Choose a password for the admin page. Only the store owner's account can save it.",gIn:"Log in",gSave:"Save password",gWrong:"Wrong email or password, or this account is not an admin.",gShort:"Use at least 6 characters, and type the same password twice.",pw2:"Repeat password",lockL:"Lock admin",ipNum:"InstaPay number",heroP:"Original home appliances and perfumes from Saudi Arabia, delivered to your door in Egypt in 20–22 days."},
  ar:{search:"ابحث عن قلاية هوائية، عطور…",all:"الكل",elec:"أجهزة منزلية",perf:"عطور",best:"الأكثر مبيعاً",new:"جديد",offer:"عرض",add:"أضف للسلة",buy:"اشترِ الآن",out:"غير متوفر",added:"تمت الإضافة للسلة",empty:"سلتك فارغة.",none:"لا توجد منتجات بعد.",sub:"المنتجات",total:"الإجمالي",dep:"العربون الآن (50%)",rest:"عند الاستلام (50%)",ipT:"ادفع العربون عبر إنستاباي",copy:"نسخ",copied:"تم النسخ",cName:"الاسم بالكامل *",cPhone:"رقم الهاتف *",cCity:"المدينة *",cAddr:"العنوان *",order:"أرسل الطلب على واتساب",need:"من فضلك املأ الحقول المطلوبة.",waNote:"سيفتح واتساب برسالة طلبك. أرسلها ثم أرسل إيصال التحويل. نؤكد السعر النهائي ونراجع الدفع يدوياً.",reqOk:"جارٍ فتح واتساب…",qtyL:"الكمية",remove:"حذف",edit:"تعديل",del2:"حذف",saved:"تم الحفظ",deleted:"تم الحذف",noPerm:"لم يتم الحفظ: صاحب المتجر فقط يقدر يعدّل المنتجات.",loading:"جارٍ تحميل المنتجات…",noDb:"مش قادرين نوصل للمتجر. تأكد من الاتصال وحدّث الصفحة.",slow:"المنتجات بتاخد وقت في التحميل. تأكد من الاتصال.",editP:"تعديل منتج",sure:"اضغط مرة تانية للحذف",
-  heroT:"من السعودية لباب بيتك في مصر",heroP:"أجهزة منزلية وإلكترونيات وعطور أصلية نشتريها لك من نون وأمازون السعودية وإبراق وعساف. أسعار واضحة بالجنيه المصري، نصف المبلغ الآن والنصف عند الاستلام.",shopNow:"تسوّق الآن",reqBtn:"اطلب أي منتج من السعودية",howT:"إزاي تطلب",s1:"اختار أو اطلب",s1p:"اختار من المتجر أو ابعتلنا لينك أي منتج من السعودية.",s2:"نأكد السعر",s2p:"سعر نهائي واحد بالجنيه شامل الشحن والرسوم.",s3:"ادفع 50% بإنستاباي",s3p:"حوّل العربون وابعت الإيصال. نراجعه وبعدين نشتري.",s4:"استلم وادفع الباقي",s4p:"ادفع الـ50% الباقية لما المنتج يوصلك.",shopT:"المتجر",reqT:"اطلب أي منتج من السعودية",reqP:"مش لاقي اللي عايزه؟ ابعت التفاصيل ونرد عليك بالسعر النهائي بالجنيه.",fName:"اسم المنتج *",fCat:"الفئة",fQty:"الكمية",fUrl:"لينك المنتج *",fColor:"اللون المفضل",fSpec:"المواصفات",fNotes:"ملاحظات",fImg:"عندك صورة؟ ابعتها في شات واتساب بعد الإرسال.",sendWa:"أرسل على واتساب",foot:"السعودية ← مصر · الدفع عبر إنستاباي · 50% عربون و50% عند الاستلام · مصاريف التوصيل تتحدد بعد الطلب",cart:"السلة",other:"أخرى",adminL:"لوحة الأدمن",
-  admT:"الأدمن: المنتجات",backShop:"رجوع للمتجر",admNote:"صاحب المتجر فقط يقدر يحفظ هنا. التغييرات بتظهر لكل العملاء فوراً.",addP:"إضافة منتج",nEn:"الاسم (إنجليزي) *",nAr:"الاسم (عربي)",subL:"النوع (مثلاً قلاية هوائية)",brand:"الماركة",from:"المصدر",priceL:"السعر للعميل (جنيه) *",sarL:"السعر في السعودية (ريال)",colors:"الخيارات",descL:"الوصف",tagL:"الشارة",inStock:"متوفر",photo:"الصورة",saveP:"حفظ المنتج",clear:"مسح",listT:"منتجاتك",setT:"إعدادات المتجر",ipName:"اسم حساب إنستاباي",del:"التوصيل",saveS:"حفظ الإعدادات",payT:"ادفع العربون",upS:"ارفع صورة الإيصال هنا:",oos:"للأسف الكمية المتاحة مش كفاية من:",confirmO:"كمّل",needRc:"من فضلك ارفع إيصال إنستاباي علشان تأكد الطلب.",bigRc:"الملف كبير (أقصى حد 5 ميجا).",sending:"جارٍ الإرسال…",orderFail:"الطلب ما اتبعتش. حاول تاني.",doneT:"تم استلام طلبك",orderNo:"رقم طلبك",doneP:"هنراجع تحويل إنستاباي ونتواصل معاك على واتساب للتأكيد. احتفظ برقم الطلب.",doneWa:"ابعت الطلب على واتساب",lastT:"خطوة أخيرة",lastP:"طلبك مش هيكتمل غير لما تبعته لنا على واتساب.",last1:"اضغط الزرار تحت. واتساب هيفتح والطلب جاهز.",last2:"ابعت صورة إيصال إنستاباي في الشات.",last3:"اضغط إرسال.",lastNote:"بنبدأ في طلبك بس بعد ما توصلنا رسالة واتساب ونراجع التحويل.",ordT:"الطلبات",noOrd:"لا توجد طلبات بعد.",viewRc:"عرض الإيصال",st_review:"الإيصال قيد المراجعة",st_verified:"تم تأكيد العربون",st_rejected:"الإيصال مرفوض",st_purchasing:"جارٍ الشراء من السعودية",st_shipped:"تم الشحن لمصر",st_arrived:"وصل مصر",st_delivered:"تم التسليم",st_completed:"تم الدفع بالكامل",refresh:"تحديث",qtyAv:"الكمية المتاحة *",avL:"متاح #",onlyL:"باقي # بس",askL:"للاستفسارات واتساب",askFab:"استفسارات",askNum:"رقم الاستفسارات (واتساب)",askMsg:"أهلاً ARWA STORE، عندي استفسار:",delLater:"تتحدد بعد الطلب",delNote:"هنبلغك بمصاريف التوصيل على واتساب بعد الطلب، وبتدفعها عند الاستلام.",payS1:"افتح تطبيق إنستاباي على موبايلك.",payS2:"حوّل العربون على رقم إنستاباي ده:",payS3:"خد سكرين شوت لإيصال التحويل.",payS4:"اضغط الزرار تحت وابعت السكرين شوت في واتساب.",payBtn:"ابعت الطلب والإيصال على واتساب",payNote:"طلبك بيتأكد بس بعد ما نراجع التحويل يدوياً. الـ50% الباقية بتدفعها عند الاستلام.",backCart:"رجوع للسلة",toPay:"كمّل للدفع",amount:"المبلغ المطلوب الآن",gEnter:"دخول الأدمن",gEnterP:"ادخل بإيميل وباسورد الأدمن.",gNew:"إنشاء باسورد للأدمن",gNewP:"اختار باسورد لصفحة الأدمن. حساب صاحب المتجر بس اللي يقدر يحفظه.",gIn:"دخول",gSave:"حفظ الباسورد",gWrong:"الإيميل أو الباسورد غلط، أو الحساب ده مش أدمن.",gShort:"استخدم 6 حروف على الأقل واكتب نفس الباسورد مرتين.",pw2:"كرر الباسورد",lockL:"قفل الأدمن",ipNum:"رقم إنستاباي"}
+  heroT:"من السعودية لباب بيتك في مصر",heroP:"أجهزة منزلية وعطور أصلية من السعودية لحد باب بيتك في مصر خلال 20 إلى 22 يوم.",shopNow:"تسوّق الآن",reqBtn:"اطلب أي منتج من السعودية",howT:"إزاي تطلب",s1:"اختار أو اطلب",s1p:"اختار من المتجر أو ابعتلنا لينك أي منتج من السعودية.",s2:"نأكد السعر",s2p:"سعر نهائي واحد بالجنيه شامل الشحن والرسوم.",s3:"ادفع 50% بإنستاباي",s3p:"حوّل العربون وابعت الإيصال. نراجعه وبعدين نشتري.",s4:"استلم وادفع الباقي",s4p:"طلبك بيوصل خلال 20 إلى 22 يوم. ادفع الـ50% الباقية لما يوصلك.",shopT:"المتجر",reqT:"اطلب أي منتج من السعودية",reqP:"مش لاقي اللي عايزه؟ ابعت التفاصيل ونرد عليك بالسعر النهائي بالجنيه.",fName:"اسم المنتج *",fCat:"الفئة",fQty:"الكمية",fUrl:"لينك المنتج *",fColor:"اللون المفضل",fSpec:"المواصفات",fNotes:"ملاحظات",fImg:"عندك صورة؟ ابعتها في شات واتساب بعد الإرسال.",sendWa:"أرسل على واتساب",foot:"السعودية ← مصر · الدفع عبر إنستاباي · 50% عربون و50% عند الاستلام · مصاريف التوصيل تتحدد بعد الطلب",cart:"السلة",other:"أخرى",adminL:"لوحة الأدمن",
+  admT:"الأدمن: المنتجات",backShop:"رجوع للمتجر",admNote:"صاحب المتجر فقط يقدر يحفظ هنا. التغييرات بتظهر لكل العملاء فوراً.",addP:"إضافة منتج",nEn:"الاسم (إنجليزي) *",nAr:"الاسم (عربي)",subL:"النوع (مثلاً قلاية هوائية)",brand:"الماركة",from:"المصدر",priceL:"السعر للعميل (جنيه) *",sarL:"السعر في السعودية (ريال)",colors:"الخيارات",descL:"الوصف",tagL:"الشارة",inStock:"متوفر",photo:"الصورة",saveP:"حفظ المنتج",clear:"مسح",listT:"منتجاتك",setT:"إعدادات المتجر",ipName:"اسم حساب إنستاباي",del:"التوصيل",saveS:"حفظ الإعدادات",payT:"ادفع العربون",days:"التوصيل خلال 20 إلى 22 يوم",daysL:"مدة التوصيل",daysV:"20 إلى 22 يوم",ctaT:"مش لاقي اللي عايزه؟ نجيبلك أي حاجة من السعودية",ctaP:"ابعتلنا لينك المنتج ونرد عليك بالسعر النهائي.",ctaB:"اطلب أي حاجة انت عايزها",upS:"ارفع صورة الإيصال هنا:",oos:"للأسف الكمية المتاحة مش كفاية من:",confirmO:"كمّل",needRc:"من فضلك ارفع إيصال إنستاباي علشان تأكد الطلب.",bigRc:"الملف كبير (أقصى حد 5 ميجا).",sending:"جارٍ الإرسال…",orderFail:"الطلب ما اتبعتش. حاول تاني.",doneT:"تم استلام طلبك",orderNo:"رقم طلبك",doneP:"هنراجع تحويل إنستاباي ونتواصل معاك على واتساب للتأكيد. احتفظ برقم الطلب.",doneWa:"ابعت الطلب على واتساب",lastT:"خطوة أخيرة",lastP:"طلبك مش هيكتمل غير لما تبعته لنا على واتساب.",last1:"اضغط الزرار تحت. واتساب هيفتح والطلب جاهز.",last2:"ابعت صورة إيصال إنستاباي في الشات.",last3:"اضغط إرسال.",lastNote:"بنبدأ في طلبك بس بعد ما توصلنا رسالة واتساب ونراجع التحويل.",ordT:"الطلبات",noOrd:"لا توجد طلبات بعد.",viewRc:"عرض الإيصال",st_review:"الإيصال قيد المراجعة",st_verified:"تم تأكيد العربون",st_rejected:"الإيصال مرفوض",st_purchasing:"جارٍ الشراء من السعودية",st_shipped:"تم الشحن لمصر",st_arrived:"وصل مصر",st_delivered:"تم التسليم",st_completed:"تم الدفع بالكامل",refresh:"تحديث",qtyAv:"الكمية المتاحة *",avL:"متاح #",onlyL:"باقي # بس",askL:"للاستفسارات واتساب",askFab:"استفسارات",askNum:"رقم الاستفسارات (واتساب)",askMsg:"أهلاً ARWA STORE، عندي استفسار:",delLater:"تتحدد بعد الطلب",delNote:"هنبلغك بمصاريف التوصيل على واتساب بعد الطلب، وبتدفعها عند الاستلام.",payS1:"افتح تطبيق إنستاباي على موبايلك.",payS2:"حوّل العربون على رقم إنستاباي ده:",payS3:"خد سكرين شوت لإيصال التحويل.",payS4:"اضغط الزرار تحت وابعت السكرين شوت في واتساب.",payBtn:"ابعت الطلب والإيصال على واتساب",payNote:"طلبك بيتأكد بس بعد ما نراجع التحويل يدوياً. الـ50% الباقية بتدفعها عند الاستلام.",backCart:"رجوع للسلة",toPay:"كمّل للدفع",amount:"المبلغ المطلوب الآن",gEnter:"دخول الأدمن",gEnterP:"ادخل بإيميل وباسورد الأدمن.",gNew:"إنشاء باسورد للأدمن",gNewP:"اختار باسورد لصفحة الأدمن. حساب صاحب المتجر بس اللي يقدر يحفظه.",gIn:"دخول",gSave:"حفظ الباسورد",gWrong:"الإيميل أو الباسورد غلط، أو الحساب ده مش أدمن.",gShort:"استخدم 6 حروف على الأقل واكتب نفس الباسورد مرتين.",pw2:"كرر الباسورد",lockL:"قفل الأدمن",ipNum:"رقم إنستاباي"}
 };
 const enDefaults={};document.querySelectorAll("[data-t]").forEach(e=>enDefaults[e.dataset.t]=e.textContent);
-let L="en",cat="all",cart=[];
+let L="ar",cat="all",cart=[];
 try{cart=JSON.parse(localStorage.getItem("arwaCart")||"[]")}catch(e){}
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k]??T.en[k]??enDefaults[k]??k;
@@ -279,7 +284,7 @@ function renderGrid(){
   $("grid").innerHTML=r.length?r.map(p=>`<article class="card">
     <button class="pic" data-v="${esc(p.id)}" aria-label="${esc(nm(p))}">${pic(p)}</button>
     <div class="cb"><span class="tag">${esc(p.brand)}${p.brand?" · ":""}${t(p.tag)}</span><h3 style="font-size:17px;font-family:Tajawal">${esc(nm(p))}</h3>
-    <span class="price">${fmt(p.price)}</span><span class="note">${p.sar?esc(p.sar)+" SAR · ":""}${esc(p.src)}</span>${p.stock&&p.max<99?`<span class="note" style="color:#8a6a2f;font-weight:700">${p.max<=3?t("onlyL").replace("#",p.max):t("avL").replace("#",p.max)}</span>`:""}
+    <span class="price">${fmt(p.price)}</span>${p.sar?`<span class="note">${esc(p.sar)} SAR</span>`:""}${p.stock&&p.max<99?`<span class="note" style="color:#8a6a2f;font-weight:700">${p.max<=3?t("onlyL").replace("#",p.max):t("avL").replace("#",p.max)}</span>`:""}
     <button class="btn" data-a="${esc(p.id)}" ${p.stock?"":"disabled style='opacity:.5'"}>${p.stock?t("add"):t("out")}</button></div></article>`).join(""):`<p class="empty">${db===null&&!P.length?"":t("none")}</p>`;
 }
 function openP(id){
@@ -288,21 +293,21 @@ function openP(id){
    <button class="x" id="mx" style="justify-self:end;color:inherit">✕</button>
    <span class="tag">${t(p.c)}${p.sub?" · "+esc(p.sub):""}</span><h2 style="font-size:28px;font-family:Tajawal">${esc(nm(p))}</h2>
    ${p.desc?`<p>${esc(p.desc)}</p>`:""}
-   <div class="sum">${p.brand?`<div><span>${t("brand")}</span><b>${esc(p.brand)}</b></div>`:""}<div><span>${t("from")}</span><b>${esc(p.src)}</b></div>${p.opts?`<div><span>${t("colors")}</span><b>${esc(p.opts)}</b></div>`:""}${p.sar?`<div><span>${t("sarL").replace(" *","")}</span><b>${esc(p.sar)} SAR</b></div>`:""}<div class="big"><span>${t("total")}</span><span>${fmt(p.price)}</span></div></div>
+   <div class="sum">${p.brand?`<div><span>${t("brand")}</span><b>${esc(p.brand)}</b></div>`:""}${p.opts?`<div><span>${t("colors")}</span><b>${esc(p.opts)}</b></div>`:""}${p.sar?`<div><span>${t("sarL").replace(" *","")}</span><b>${esc(p.sar)} SAR</b></div>`:""}<div><span>${t("daysL")}</span><b>${t("daysV")}</b></div><div class="big"><span>${t("total")}</span><span>${fmt(p.price)}</span></div></div>
    <label>${t("qtyL")} <input id="mq" type="number" min="1" max="${p.max}" value="1" style="width:100px"> ${p.stock&&p.max<99?`<span class="note">${t("avL").replace("#",p.max)}</span>`:""}</label>
    ${p.stock?`<button class="btn" id="madd">${t("add")}</button><button class="btn ghost" id="mbuy">${t("buy")}</button>`:`<p class="err">${t("out")}</p>`}</div>`;
   $("modal").classList.add("on");$("ov").classList.add("on");$("mx").onclick=closeAll;
   if(p.stock){const q=()=>Math.max(1,+$("mq").value||1);$("madd").onclick=()=>{add(p.id,q());closeAll()};$("mbuy").onclick=()=>{add(p.id,q());closeAll();openCart()}}
 }
-function add(id,q=1){const p=P.find(x=>x.id===id);if(!p||!p.stock)return;const i=cart.find(x=>x.id===id);const have=i?i.q:0;const n=Math.min(p.max,have+q);if(n===have){toast(t("onlyL").replace("#",p.max));return}i?i.q=n:cart.push({id,q:n});renderCart();toast(n<have+q?t("onlyL").replace("#",p.max):t("added"))}
+function add(id,q=1){lastDone=null;const p=P.find(x=>x.id===id);if(!p||!p.stock)return;const i=cart.find(x=>x.id===id);const have=i?i.q:0;const n=Math.min(p.max,have+q);if(n===have){toast(t("onlyL").replace("#",p.max));return}i?i.q=n:cart.push({id,q:n});renderCart();toast(n<have+q?t("onlyL").replace("#",p.max):t("added"))}
 function totals(){const sub=live().reduce((a,i)=>a+(+P.find(x=>x.id===i.id).price||0)*i.q,0);const d=0;const tot=sub+d;const dep=Math.ceil(tot/2);return{sub,d,tot,dep,rest:tot-dep}}
-function renderCart(){
+function renderCart(){if(lastDone){doneScreen(...lastDone);return}
   save();const items=live();
   if(!items.length){$("cartBody").innerHTML=`<p class="empty">${t("empty")}</p><a class="btn" href="#shop" id="goShop">${t("shopNow")}</a>`;$("goShop").onclick=closeAll;return}
   const s=totals();
   $("cartBody").innerHTML=items.map(i=>{const p=P.find(x=>x.id===i.id);return`<div class="li"><div><b>${esc(nm(p))}</b><div class="note">${fmt(p.price)}</div></div>
    <div style="text-align:end"><div class="qty"><button data-m="${esc(p.id)}">−</button><span>${i.q}</span><button data-p="${esc(p.id)}">+</button></div><button class="x" data-r="${esc(p.id)}">${t("remove")}</button></div></div>`}).join("")+
-  `<div class="sum"><div><span>${t("sub")}</span><span>${fmt(s.sub)}</span></div><div><span>${t("del")}</span><span>${t("delLater")}</span></div><div class="big"><span>${t("total")}</span><span>${fmt(s.tot)}</span></div><div><b>${t("dep")}</b><b>${fmt(s.dep)}</b></div><div><span>${t("rest")}</span><span>${fmt(s.rest)}</span></div></div>
+  `<div class="sum"><div><span>${t("sub")}</span><span>${fmt(s.sub)}</span></div><div><span>${t("del")}</span><span>${t("delLater")}</span></div><div><span>${t("daysL")}</span><b>${t("daysV")}</b></div><div class="big"><span>${t("total")}</span><span>${fmt(s.tot)}</span></div><div><b>${t("dep")}</b><b>${fmt(s.dep)}</b></div><div><span>${t("rest")}</span><span>${fmt(s.rest)}</span></div></div>
    <form id="co" novalidate style="display:grid;gap:10px">
     <input name="n" placeholder="${t("cName")}" required><input name="ph" type="tel" placeholder="${t("cPhone")}" required>
     <input name="c" placeholder="${t("cCity")}" required><textarea name="a" rows="2" placeholder="${t("cAddr")}" required></textarea>
@@ -333,22 +338,25 @@ function payScreen(info){const s=totals();
       const up=await sb.storage.from("receipts").upload(path,file,{contentType:file.type||undefined});if(up.error)throw up.error;
       const items=live().map(i=>{const p=P.find(x=>x.id===i.id);return{id:p.id,name:p.en,qty:i.q,price:+p.price||0,source:p.src}});
       const {error}=await sb.from("orders").insert({code,...info,items,total:s.tot,deposit:s.dep,receipt:path});if(error)throw error;
-      const lines=items.map(i=>`- ${i.name} x${i.qty} (${i.source}) = ${i.price*i.qty} EGP`).join("\n");
-      const msg=`New order ${code} – ARWA STORE\n${lines}\nTotal: ${s.tot} EGP\nDeposit paid by InstaPay (50%): ${s.dep} EGP\nOn delivery: ${s.rest} EGP\nDelivery fee: to be confirmed\n\nName: ${info.name}\nPhone: ${info.phone}\nCity: ${info.city}\nAddress: ${info.address}\n\nReceipt uploaded on the website. Screenshot attached here too.`;
+      const lines=items.map(i=>`- ${i.name} x${i.qty} = ${i.price*i.qty} EGP`).join("\n");
+      const msg=`New order ${code} – ARWA STORE\n${lines}\nTotal: ${s.tot} EGP\nDeposit paid by InstaPay (50%): ${s.dep} EGP\nOn delivery: ${s.rest} EGP\nDelivery fee: to be confirmed\nDelivery time: 20–22 days\n\nName: ${info.name}\nPhone: ${info.phone}\nCity: ${info.city}\nAddress: ${info.address}\n\nReceipt uploaded on the website. Screenshot attached here too.`;
       cart=[];save();doneScreen(code,s,msg);loadProducts()}
     catch(err){console.error(err);const m=String(err&&err.message||err);$("rcErr").textContent=m.includes("OUT_OF_STOCK")?t("oos")+" "+m.split("OUT_OF_STOCK:").pop().trim():t("orderFail")+" ("+m+")";if(m.includes("OUT_OF_STOCK"))loadProducts();b.disabled=false;b.textContent=t("confirmO")}};
   $("backC").onclick=renderCart;$("cartBody").scrollTop=0}
-function doneScreen(code,s,msg){
+function waUrl(msg,num){const n=String(num||CFG.whatsapp).replace(/\D/g,"");return`https://wa.me/${n.startsWith("0")?"2"+n:n}?text=${encodeURIComponent(msg)}`}
+function doneScreen(code,s,msg){lastDone=[code,s,msg];
   $("cartBody").innerHTML=`<div style="display:grid;gap:12px;padding-top:10px">
    <h3 style="font-size:24px;text-align:center">${t("lastT")}</h3>
    <div class="ip" style="text-align:center"><span>${t("orderNo")}</span><b dir="ltr" style="font-size:26px;color:#c9a96e">${esc(code)}</b></div>
    <p style="font-weight:700">${t("lastP")}</p>
    <ol style="display:grid;gap:8px;padding-inline-start:20px;margin:0"><li>${t("last1")}</li><li>${t("last2")}</li><li>${t("last3")}</li></ol>
-   <button class="btn" id="doneWa" style="min-height:52px;font-size:17px">${t("doneWa")}</button>
+   <a class="btn" id="doneWa" href="${esc(waUrl(msg))}" target="_blank" rel="noopener" style="min-height:52px;font-size:17px">${t("doneWa")}</a>
+   <button class="btn ghost" id="doneNew" type="button">${t("shopNow")}</button>
    <p class="note" id="doneNote">${t("lastNote")}</p></div>`;
   $("cnt").textContent="0";
-  $("doneWa").onclick=()=>{wa(msg);$("doneNote").textContent=t("doneP")}}
-function wa(msg){const a=document.createElement("a");a.href=`https://wa.me/${(n=>n.startsWith("0")?"2"+n:n)(String(CFG.whatsapp).replace(/\D/g,""))}?text=${encodeURIComponent(msg)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast(t("reqOk"))}
+  $("doneWa").onclick=()=>{setTimeout(()=>{if($("doneNote"))$("doneNote").textContent=t("doneP")},300)};
+  $("doneNew").onclick=()=>{lastDone=null;closeAll();renderCart();location.hash="shop"}}
+function wa(msg){const a=document.createElement("a");a.href=waUrl(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast(t("reqOk"))}
 function openCart(){$("drawer").classList.add("on");$("ov").classList.add("on")}
 function closeAll(){$("drawer").classList.remove("on");$("modal").classList.remove("on");$("ov").classList.remove("on")}
 
@@ -360,13 +368,13 @@ function renderAdmin(){
    <div style="display:flex;gap:6px"><button class="btn ghost" data-e="${esc(p.id)}" style="min-height:36px;padding:0 12px">${t("edit")}</button><button class="x" data-d="${esc(p.id)}">${delArm===p.id?t("sure"):t("del2")}</button></div></div>`).join(""):`<p class="note">${t("none")}</p>`;
 }
 function fillForm(p){const f=$("pf");editId=p?p.id:null;$("pfT").textContent=p?t("editP"):t("addP");
-  ["en","ar","sub","brand","price","sar","opts","desc"].forEach(k=>f[k].value=p?.[k]??"");f.c.value=p?.c||"elec";f.src.value=p?.src||"Noon";f.tag.value=p?.tag||"new";f.qty.value=p?(p.qty??(p.stock===false?0:1)):1;f.img.value="";$("pfErr").textContent=""}
+  ["en","ar","sub","brand","price","sar","opts","desc"].forEach(k=>f[k].value=p?.[k]??"");f.c.value=p?.c||"elec";f.tag.value=p?.tag||"new";f.qty.value=p?(p.qty??(p.stock===false?0:1)):1;f.img.value="";$("pfErr").textContent=""}
 function shrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error("image")),"image/jpeg",.8)};im.src=r.result};r.readAsDataURL(file)})}
 $("pf").onsubmit=async e=>{e.preventDefault();const f=e.target;
   if(!f.en.value.trim()||f.price.value===""||f.qty.value===""){$("pfErr").textContent=t("need");return}
   if(!sb||!unlocked){$("pfErr").textContent=t("noPerm");return}
   const old=P.find(p=>p.id===editId);
-  const row={name_en:f.en.value.trim(),name_ar:f.ar.value.trim()||null,category:f.c.value,subtype:f.sub.value.trim()||null,brand:f.brand.value.trim()||null,source:f.src.value,price_egp:+f.price.value,price_sar:f.sar.value?+f.sar.value:null,options:f.opts.value.trim()||null,description:f.desc.value.trim()||null,label:f.tag.value,qty:Math.max(0,Math.floor(+f.qty.value)),image_url:old?.img||null};
+  const row={name_en:f.en.value.trim(),name_ar:f.ar.value.trim()||null,category:f.c.value,subtype:f.sub.value.trim()||null,brand:f.brand.value.trim()||null,price_egp:+f.price.value,price_sar:f.sar.value?+f.sar.value:null,options:f.opts.value.trim()||null,description:f.desc.value.trim()||null,label:f.tag.value,qty:Math.max(0,Math.floor(+f.qty.value)),image_url:old?.img||null};
   const btn=f.querySelector("[type=submit]");btn.disabled=true;$("pfErr").textContent="";
   try{
     if(f.img.files[0]){const blob=await shrink(f.img.files[0]);const path=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)+".jpg";
@@ -410,7 +418,7 @@ document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target
   const {error}=await sb.from("orders").update({status:e.target.value}).eq("id",id);toast(error?t("noPerm"):t("saved"));if(!error){const o=ORD.find(x=>x.id===id);if(o)o.status=e.target.value}});
 $("ordRef").onclick=loadOrders;
 $("lock").onclick=async()=>{unlocked=false;try{await sb.auth.signOut()}catch(e){}gate()};
-function route(){const a=location.hash==="#admin";gate();document.body.classList.toggle("adm",a);$("adminV").style.display=a?"block":"none";if(a)scrollTo(0,0)}
+function route(){const a=location.hash==="#admin",rq=location.hash==="#request";document.body.classList.toggle("reqv",rq&&!a);if(rq)setTimeout(()=>scrollTo(0,0),30);gate();document.body.classList.toggle("adm",a);$("adminV").style.display=a?"block":"none";if(a)scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;

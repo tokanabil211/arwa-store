@@ -237,7 +237,7 @@ footer{background:#3b2418;color:#d9c3a0;text-align:center;padding:28px 16px;font
   </div>
 </div></section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 {
 const SB_URL="https://ugfblsoyhyswgkhsawig.supabase.co",SB_KEY="sb_publishable_-XUIOqxZZXvkaCq1UqOdSw_T2xwRlPw";
@@ -364,10 +364,13 @@ function gate(){$("gate").style.display=unlocked?"none":"grid";$("admBody").styl
   $("gateT").textContent=t("gEnter");$("gateP").textContent=t("gEnterP");$("gBtn").textContent=t("gIn")}
 $("gate").onsubmit=async e=>{e.preventDefault();$("gErr").textContent="";if(!sb){$("gErr").textContent=t("noDb");return}
   const b=$("gBtn");b.disabled=true;
-  try{const {error}=await sb.auth.signInWithPassword({email:$("gem").value.trim(),password:$("gpw").value});
-    if(error||!(await checkAdmin())){if(!error)await sb.auth.signOut();$("gErr").textContent=t("gWrong")}
-    else{unlocked=true;$("gpw").value="";gate()}}
-  catch(err){$("gErr").textContent=t("noDb")}finally{b.disabled=false}};
+  try{const {data,error}=await sb.auth.signInWithPassword({email:$("gem").value.trim().toLowerCase(),password:$("gpw").value});
+    if(error){$("gErr").textContent="Login: "+(error.message||error)+(error.status?" ("+error.status+")":"");return}
+    const q=await sb.from("admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
+    if(q.error){$("gErr").textContent="Admin check: "+q.error.message;return}
+    if(!q.data){$("gErr").textContent="Logged in, but this account is not in the admins list. Run the admin line in the SQL Editor again.";await sb.auth.signOut();return}
+    unlocked=true;$("gpw").value="";gate()}
+  catch(err){$("gErr").textContent="Error: "+(err&&err.message||err)}finally{b.disabled=false}};
 $("lock").onclick=async()=>{unlocked=false;try{await sb.auth.signOut()}catch(e){}gate()};
 function route(){const a=location.hash==="#admin";gate();document.body.classList.toggle("adm",a);$("adminV").style.display=a?"block":"none";if(a)scrollTo(0,0)}
 addEventListener("hashchange",route);
@@ -398,7 +401,7 @@ applyLang();route();fillSettings();
 $("dbMsg").textContent=t("loading");
 function norm(d){const q=d.qty!=null?+d.qty:0;return{id:String(d.id),en:d.name_en||"",ar:d.name_ar||"",c:d.category||"elec",sub:d.subtype||"",brand:d.brand||"",src:d.source||"",price:+d.price_egp||0,sar:d.price_sar,opts:d.options||"",desc:d.description||"",tag:d.label||"new",qty:q,max:q,stock:q>0,img:d.image_url||""}}
 async function loadProducts(){const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
-  if(error){$("dbMsg").textContent=t("noDb");return}
+  if(error){$("dbMsg").textContent=t("noDb")+" ("+error.message+")";return}
   P=data.map(norm);db=sb;loaded=true;$("dbMsg").textContent="";renderAll()}
 async function loadSettings(){const {data}=await sb.from("settings").select("*").eq("id",1).maybeSingle();
   if(data){CFG={...CFG,whatsapp:data.whatsapp||CFG.whatsapp,instapay:data.instapay||CFG.instapay,instapayName:data.instapay_name||CFG.instapayName,ask:data.inquiries||CFG.ask};fillSettings();renderCart()}}
